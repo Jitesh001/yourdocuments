@@ -1,0 +1,281 @@
+# Pre-commit hooks configuration for Django project
+# See https://pre-commit.com for more information
+#
+# Installation:
+#   1. pip install pre-commit
+#   2. pre-commit install
+#   3. pre-commit run --all-files  (to test on existing files)
+
+# Common exclusion pattern for unnecessary Python files
+# Excludes: __pycache__, .pyc/.pyo/.pyd/.so, migrations, venv/env, build/dist, .sqlite3/.db, staticfiles/media
+
+repos:
+  # General file checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$
+      - id: end-of-file-fixer
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]
+      - id: check-json
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: debug-statements
+        exclude: |
+          (?x)^(
+            manage\.py|
+            .*migrations/.*|
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*
+          )$
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$
+
+  # Python code formatting with Black
+  - repo: https://github.com/psf/black
+    rev: 24.4.2
+    hooks:
+      - id: black
+        language_version: python3
+        args: [--line-length=88]
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$
+
+  # Import sorting with isort
+  - repo: https://github.com/pycqa/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        args: [--profile=black, --line-length=88]
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$
+
+  # Python linting with Ruff (fast alternative to flake8)
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.3.4
+    hooks:
+      - id: ruff
+        args: [--fix, --exit-non-zero-on-fix]
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$
+      - id: ruff-format
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$
+
+  # Django-specific checks
+  - repo: https://github.com/adamchainz/django-upgrade
+    rev: 1.15.0
+    hooks:
+      - id: django-upgrade
+        args: [--target-version, "6.0"]
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$
+
+  # Security checks with Bandit
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.7.6
+    hooks:
+      - id: bandit
+        args:
+          [
+            -r,
+            .,
+            -ll,
+            -x,
+            migrations,
+            __pycache__,
+            venv,
+            env,
+            .venv,
+            .env,
+            build,
+            dist,
+            .egg-info,
+            .sqlite3,
+            .db,
+            staticfiles,
+            media,
+          ]
+        exclude: |
+          (?x)^(
+            .*__pycache__/.*|
+            .*\.py[cod]$|
+            .*\.pyo$|
+            .*\.pyd$|
+            .*\.so$|
+            .*migrations/.*|
+            .*venv/.*|
+            .*env/.*|
+            .*\.venv/.*|
+            .*\.env/.*|
+            .*build/.*|
+            .*dist/.*|
+            .*\.egg-info/.*|
+            .*\.sqlite3$|
+            .*\.db$|
+            .*staticfiles/.*|
+            .*media/.*
+          )$

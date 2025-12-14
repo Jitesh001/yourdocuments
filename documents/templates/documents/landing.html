@@ -1,0 +1,33 @@
+{% extends 'documents/base.html' %}
+
+{% block title %}Welcome - Document Storage{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+    <div class="landing-hero">
+        <h1 class="landing-title">Secure Document Storage</h1>
+        <p class="landing-subtitle">Store, organize, and access your important documents anytime, anywhere.</p>
+        <div class="landing-actions">
+            <a href="{% url 'signup' %}" class="btn btn-primary btn-large">Get Started</a>
+            <a href="{% url 'login' %}" class="btn btn-secondary btn-large">Login</a>
+        </div>
+    </div>
+    <div class="landing-features">
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>Secure</h3>
+            <p>Your documents are safe and private</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📁</div>
+            <h3>Organized</h3>
+            <p>Categorize your documents easily</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Fast Access</h3>
+            <p>Download your files instantly</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

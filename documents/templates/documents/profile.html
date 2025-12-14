@@ -1,0 +1,32 @@
+{% extends 'documents/base.html' %}
+
+{% block title %}Profile - Document Storage{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-card">
+        <h2 class="profile-title">User Profile</h2>
+        <div class="profile-info">
+            <div class="profile-field">
+                <label>Name:</label>
+                <p>{{ user.get_full_name|default:user.first_name }}</p>
+            </div>
+            <div class="profile-field">
+                <label>Email:</label>
+                <p>{{ user.email }}</p>
+            </div>
+            <div class="profile-field">
+                <label>Member Since:</label>
+                <p>{{ user.date_joined|date:"F d, Y" }}</p>
+            </div>
+            <div class="profile-field">
+                <label>Total Documents:</label>
+                <p>{{ user.documents.count }}</p>
+            </div>
+        </div>
+        <div class="profile-actions">
+            <a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
